@@ -56,5 +56,10 @@ the defaults and adopts whatever the restored members are on.
 
 ## Live
 
-GitHub Pages serves the repo root from `main`:
-<https://edmundashdown.github.io/car-wash/>
+GitHub Pages serves the repo root from `main`, under the Changeling Labs org and its
+custom domain:
+<https://changelinglabs.com/car-wash/>
+
+The app stores its book in IndexedDB, which is scoped to the origin. The previous
+`edmundashdown.github.io/car-wash/` origin no longer serves the app, so a book kept
+there must be moved with the Dashboard's export/restore.
