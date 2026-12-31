@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Downtown Car Wash">
 <meta name="theme-color" content="#EEF3FC">
 <title>Downtown Car Wash — Members</title>
-<!-- APP VERSION: 1.0.19 — update this and the Dashboard label on each release -->
+<!-- APP VERSION: 1.0.20 — update this and the Dashboard label on each release -->
 
 <!-- ══════════════════════════════════════════════════════════════════
      WHITE-LABEL CONFIG — the only place the shop's identity is set.
@@ -20,6 +20,7 @@
     dbName:       'carWashDB',          // IndexedDB name — changing this starts a fresh, empty database
     exportPrefix: 'car-wash',           // prefix for exported backup filenames
     privacyUrl:   '../privacy.html',    // optional privacy-policy link; blank hides the footer link
+    hubUrl:       'https://changelinglabs.com/', // optional link back to Changeling Labs in the footer; blank hides it
     plateRegion:  '',                   // optional line on the plate chip, e.g. 'OREGON'; blank hides it
     plateMotto:   '',                   // optional second line, e.g. 'The Beaver State'
     seedDemo:     true                  // false starts with an empty book — set this for a real shop
@@ -887,9 +888,11 @@
   </div>
 
   <div style="padding: 24px 20px 8px; text-align:center;">
-    <div style="font-size:11px; color:var(--text-muted); font-weight:500;">Version 1.0.19</div>
+    <div style="font-size:11px; color:var(--text-muted); font-weight:500;">Version 1.0.20</div>
     <div style="margin-top:7px;">
       <a id="privacy-link" href="../privacy.html" style="font-size:11px; color:var(--text-muted); font-weight:500; text-decoration:underline; text-underline-offset:2px;">Privacy Policy</a>
+      <span id="hub-sep" style="font-size:11px; color:var(--text-muted);"> · </span>
+      <a id="hub-link" href="https://changelinglabs.com/" style="font-size:11px; color:var(--text-muted); font-weight:500; text-decoration:underline; text-underline-offset:2px;">A Changeling Labs app</a>
     </div>
   </div>
 </div>
@@ -981,6 +984,13 @@ document.querySelectorAll('[data-brand-name]').forEach(el => el.textContent = BR
 // rather than leaving a dead end behind.
 if (BRAND.privacyUrl) document.getElementById('privacy-link').href = BRAND.privacyUrl;
 else document.getElementById('privacy-link').style.display = 'none';
+// The maker link is a BRAND value too, so a white-label shop can drop it by
+// setting hubUrl to ''. A blank value hides the link and its separator.
+if (BRAND.hubUrl) document.getElementById('hub-link').href = BRAND.hubUrl;
+else {
+  document.getElementById('hub-link').style.display = 'none';
+  document.getElementById('hub-sep').style.display = 'none';
+}
 
 // ════════════════════════════════════════════════
 // DB
@@ -1875,7 +1885,7 @@ async function exportDB() {
   const plans    = await getAll('plans');
   const payload  = {
     exportedAt: new Date().toISOString(),
-    version: '1.0.19',
+    version: '1.0.20',
     plans,
     members,
     checkins
@@ -2022,5 +2032,18 @@ openDB().then(async () => {
 });
 </script>
 
+<script>
+  // Cookieless, aggregate analytics on the production domain only.
+  (function () {
+    var host = location.hostname;
+    if (host !== 'changelinglabs.com' && host !== 'www.changelinglabs.com') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://changelinglabs.goatcounter.com/count');
+    s.setAttribute('data-goatcounter-settings', '{"allow_local":false}');
+    document.head.appendChild(s);
+  })();
+</script>
 
 </body></html>

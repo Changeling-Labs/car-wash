@@ -19,6 +19,7 @@ Every shop-specific string lives in one `BRAND` object, declared near the top of
 | `dbName` | The IndexedDB database name — **changing this starts a fresh, empty database** |
 | `exportPrefix` | The prefix of exported backup filenames |
 | `privacyUrl` | The footer's privacy-policy link. Blank hides the link |
+| `hubUrl` | The footer's link back to the maker (Changeling Labs, `https://changelinglabs.com/` by default). Set to `''` for a white-label shop that should not show it |
 | `plateRegion` | Optional line on the plate chip, e.g. `'OREGON'`. Blank (the default) hides the block |
 | `plateMotto` | Optional second line under it, e.g. `'The Beaver State'` |
 | `seedDemo` | **`false` for a real shop.** `true` (the default) seeds four synthetic demo members on a first run; `false` starts with an empty book |
@@ -63,3 +64,11 @@ custom domain:
 The app stores its book in IndexedDB, which is scoped to the origin. The previous
 `edmundashdown.github.io/car-wash/` origin no longer serves the app, so a book kept
 there must be moved with the Dashboard's export/restore.
+
+## Analytics
+
+The pageview counter is GoatCounter — cookieless, aggregate, no personal data.
+It loads only when the app is served from `changelinglabs.com` or
+`www.changelinglabs.com`; localhost, `file://` and any white-label shop's own
+domain are not counted.
+
