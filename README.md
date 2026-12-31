@@ -20,6 +20,7 @@ Every shop-specific string lives in one `BRAND` object, declared near the top of
 | `exportPrefix` | The prefix of exported backup filenames |
 | `privacyUrl` | The footer's privacy-policy link. Blank hides the link |
 | `hubUrl` | The footer's link back to the maker (Changeling Labs, `https://changelinglabs.com/` by default). Set to `''` for a white-label shop that should not show it |
+| `aboutUrl` | The footer's About link (`about.html` by default). Set to `''` for a white-label shop that has no About page |
 | `plateRegion` | Optional line on the plate chip, e.g. `'OREGON'`. Blank (the default) hides the block |
 | `plateMotto` | Optional second line under it, e.g. `'The Beaver State'` |
 | `seedDemo` | **`false` for a real shop.** `true` (the default) seeds four synthetic demo members on a first run; `false` starts with an empty book |

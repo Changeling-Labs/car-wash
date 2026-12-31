@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Wash — white-label membership manager for one shop</title>
+<meta name="description" content="A single-file, white-label membership manager for a car wash: check-ins by name, phone or plate, plans, records and one-click backups. No server or build step.">
+<meta name="theme-color" content="#112D6B">
+<link rel="canonical" href="https://changelinglabs.com/car-wash/about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Car Wash — white-label membership manager for one shop">
+<meta property="og:description" content="A single-file, white-label membership manager for a car wash: check-ins by name, phone or plate, plans, records and one-click backups. No server or build step.">
+<meta property="og:url" content="https://changelinglabs.com/car-wash/about.html">
+<meta property="og:image" content="https://changelinglabs.com/icons/lockup.png">
+<link rel="icon" type="image/png" href="https://changelinglabs.com/icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Car Wash",
+  "url": "https://changelinglabs.com/car-wash/",
+  "description": "White-label membership manager for a car wash — check members in by name, phone or plate, manage plans and status, export the book.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/license/mit",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Changeling Labs", "url": "https://changelinglabs.com/" }
+}
+</script>
+<style>
+  :root {
+    --bg: #EEF3FC;
+    --surface: #112D6B;
+    --surface-hi: #1A3F8F;
+    --blue-dark: #040F24;
+    --gold: #F5C518;
+    --gold-dim: #C49A0A;
+    --teal: #00B4C8;
+    --ink: #112D6B;
+    --ink-soft: #44597F;
+    --muted: #5A7AAF;
+    --line: #D7E0F1;
+    --card: #FFFFFF;
+    --font-display: 'Syne', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--surface); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold-dim); outline-offset: 3px; border-radius: 4px; }
+
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0 12px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--surface); color: var(--gold);
+    display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 22px;
+  }
+  .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: 0.02em; }
+  .brand-eyebrow { display: block; color: #7A5E00; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .hdr-cta { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; background: var(--surface); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+  .hdr-cta:hover { background: var(--surface-hi); }
+
+  .hero {
+    margin-top: 10px; padding: 40px 34px 32px; border-radius: 22px; color: #fff;
+    background:
+      radial-gradient(520px 220px at 90% 0%, rgba(0, 180, 200, 0.22), transparent 60%),
+      linear-gradient(180deg, var(--surface-hi), var(--surface));
+    box-shadow: 0 24px 52px -26px rgba(4, 15, 36, 0.55);
+  }
+  .eyebrow { margin: 0; color: var(--gold); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .hero h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.1rem, 6.4vw, 3.3rem); line-height: 1.03; letter-spacing: -0.01em; margin: 14px 0 14px; max-width: 17ch; }
+  .lede { margin: 0; font-size: clamp(1.02rem, 2.3vw, 1.18rem); color: #C9D7F2; max-width: 42rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 12px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px; border-radius: 11px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: 1.5px solid transparent; }
+  .btn-primary { background: var(--gold); color: var(--surface); }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-ghost { border-color: rgba(255, 255, 255, 0.34); color: #fff; }
+  .btn-ghost:hover { border-color: var(--gold); }
+  .hero .fineprint { margin: 0; color: #9BB4D8; font-size: 0.86rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 22px 0 0; padding: 0; }
+  .chips li {
+    padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(4, 15, 36, 0.25); color: #C9D7F2; font-size: 0.8rem; white-space: nowrap;
+  }
+
+  section.block { padding-top: 48px; }
+  h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.5rem, 3.8vw, 2rem); letter-spacing: 0.005em; margin: 0 0 8px; color: var(--ink); }
+  .rule { width: 44px; height: 4px; background: var(--gold); border-radius: 2px; margin: 0 0 18px; }
+  section.block p { margin: 0 0 12px; color: var(--ink-soft); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; font-family: var(--font-display); font-weight: 700; color: var(--ink); }
+  .card p { margin: 0; font-size: 0.94rem; color: var(--ink-soft); }
+  ol.steps { list-style: none; counter-reset: step; display: grid; gap: 18px; margin: 16px 0 0; padding: 0; }
+  ol.steps li { position: relative; padding-left: 48px; }
+  ol.steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 0; top: 1px; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--surface); color: var(--gold); font-weight: 700; font-size: 0.92rem; display: grid; place-items: center;
+  }
+  ol.steps h3 { margin: 0 0 4px; font-size: 1.04rem; }
+  ol.steps p { margin: 0; color: var(--ink-soft); }
+  ul.plain { margin: 14px 0 0; padding-left: 1.15em; display: grid; gap: 9px; color: var(--ink-soft); }
+  ul.plain strong { color: var(--ink); }
+  .brand-table { width: 100%; border-collapse: collapse; margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .brand-table th, .brand-table td { text-align: left; padding: 10px 14px; font-size: 0.92rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .brand-table th { width: 170px; color: var(--ink); font-weight: 600; }
+  .brand-table td { color: var(--ink-soft); }
+  .brand-table tr:last-child th, .brand-table tr:last-child td { border-bottom: 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; background: rgba(17, 45, 107, 0.07); padding: 1px 5px; border-radius: 5px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; padding: 13px 0; font-weight: 600; color: var(--ink); }
+  details[open] summary { padding-bottom: 6px; }
+  details p { margin: 0 0 14px; font-size: 0.95rem; color: var(--ink-soft); }
+  .cta-box { margin-top: 46px; border-radius: 22px; padding: 30px 28px; color: #fff; background: linear-gradient(180deg, var(--surface-hi), var(--surface)); }
+  .cta-box h2 { color: #fff; margin: 0 0 6px; }
+  .cta-box .cta-row { margin: 14px 0 0; }
+  footer { border-top: 1px solid var(--line); margin-top: 52px; padding: 20px 0 44px; color: var(--muted); font-size: 0.86rem; }
+  footer p { margin: 0 0 6px; }
+  footer a { color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Car Wash — open the demo">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>
+        <span class="brand-eyebrow">Changeling Labs</span>
+        <span class="brand-name">Car Wash</span>
+      </span>
+    </a>
+    <a class="hdr-cta" href="./">Open the live demo</a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">White-label · Single file · No server</p>
+      <h1 id="hero-title">The membership book for your car wash.</h1>
+      <p class="lede">Check members in by name, phone or plate. Manage plans and status. Export the whole book whenever you want. One HTML file that runs in the browser — no server, no build step, no install.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./">Open the live demo</a>
+        <a class="btn btn-ghost" href="https://github.com/Changeling-Labs/car-wash" rel="noopener noreferrer">View the source on GitHub</a>
+      </div>
+      <p class="fineprint">This is the live demo — it opens with a sample Downtown Car Wash and four synthetic members.</p>
+      <ul class="chips" aria-label="Car Wash at a glance">
+        <li>Single HTML file</li>
+        <li>White-label in one object</li>
+        <li>Local-first (IndexedDB)</li>
+        <li>No dependencies</li>
+        <li>Open source (MIT)</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="desk-title">
+      <h2 id="desk-title">For the desk, not a spreadsheet</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>A membership club runs on names, plates and renewals. Car Wash puts the book on the counter: search for a member, see their plan and status, check them in, and export the whole thing before the laptop goes home.</p>
+    </section>
+
+    <section class="block" aria-labelledby="does-title">
+      <h2 id="does-title">What it does</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="grid2">
+        <article class="card">
+          <h3>Check-in by name, phone or plate</h3>
+          <p>One search box at the desk. Find the member, see their plan and status, and check them in.</p>
+        </article>
+        <article class="card">
+          <h3>Members</h3>
+          <p>One Add page serves both new members and edits. A member's id and join date are preserved so check-in history stays attached. Deactivate or delete a member; deleting removes their check-in history with them, so totals stay honest.</p>
+        </article>
+        <article class="card">
+          <h3>Plans</h3>
+          <p>Name, description, price and billing period (monthly, yearly or unset), managed as records on the Plans page. A plan still in use cannot be deleted, and the Add Member form only offers plans that exist.</p>
+        </article>
+        <article class="card">
+          <h3>Dashboard &amp; backups</h3>
+          <p>Export the whole book — members, check-ins, plans — as JSON and restore it any time. Restoring an older backup without plans falls back to the defaults and adopts what the restored members are on.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="white-label-title">
+      <h2 id="white-label-title">White-label in one object</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p>Every shop-specific string lives in the <code>BRAND</code> object at the top of <code>index.html</code>. Change those values and push — nothing else in the file names a shop, a state or a region.</p>
+      <table class="brand-table">
+        <tbody>
+          <tr><th><code>name</code></th><td>The shop name shown at the top of every page</td></tr>
+          <tr><th><code>fullName</code></th><td>The browser tab title</td></tr>
+          <tr><th><code>dbName</code></th><td>The IndexedDB database name — changing this starts a fresh, empty database</td></tr>
+          <tr><th><code>exportPrefix</code></th><td>The prefix of exported backup filenames</td></tr>
+          <tr><th><code>privacyUrl</code></th><td>The footer's privacy-policy link. Blank hides the link</td></tr>
+          <tr><th><code>hubUrl</code></th><td>The footer's link back to Changeling Labs. Blank hides it</td></tr>
+          <tr><th><code>aboutUrl</code></th><td>The footer's About link. Blank hides it</td></tr>
+          <tr><th><code>plateRegion</code></th><td>Optional line on the plate chip, e.g. <code>'OREGON'</code>. Blank (the default) hides it</td></tr>
+          <tr><th><code>plateMotto</code></th><td>Optional second line under the region, e.g. <code>'The Beaver State'</code>. Blank hides it</td></tr>
+          <tr><th><code>seedDemo</code></th><td><code>true</code> seeds four synthetic demo members on a first run; set <code>false</code> for a real shop — the app then opens on an empty book</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <ol class="steps">
+        <li>
+          <h3>Open the demo</h3>
+          <p>It runs entirely in this browser with sample data. Add a member, create a plan, check someone in, export the book.</p>
+        </li>
+        <li>
+          <h3>Reskin it</h3>
+          <p>Edit the <code>BRAND</code> object at the top of <code>index.html</code> — shop name, database name, export prefix, links, optional plate chip, demo seed off.</p>
+        </li>
+        <li>
+          <h3>Put it where the desk can reach it</h3>
+          <p>Open <code>index.html</code> from disk or serve the folder from any static host. Data lives in that browser's IndexedDB; use the Dashboard's export/restore to back up or move the book.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes — MIT-licensed, with the source on GitHub.</p>
+      </details>
+      <details>
+        <summary>What does white-label mean here?</summary>
+        <p>Every shop-specific string is a value in one <code>BRAND</code> object. Change those and push; nothing else names a shop, a state or a region.</p>
+      </details>
+      <details>
+        <summary>Does it need internet or a server?</summary>
+        <p>No server, no build step, no dependencies. Open <code>index.html</code> directly or serve the folder from any static host.</p>
+      </details>
+      <details>
+        <summary>Where is the data stored?</summary>
+        <p>In this browser's IndexedDB on this device. Export the book as JSON from the Dashboard to back it up; clearing site data or switching browser or origin starts a fresh book.</p>
+      </details>
+      <details>
+        <summary>Can two desk computers share one book?</summary>
+        <p>There is no built-in sync — export from one and restore on the other.</p>
+      </details>
+      <details>
+        <summary>Does it take customer bookings online?</summary>
+        <p>No. It's a front-desk membership manager: check-in, plans, records and backups.</p>
+      </details>
+      <details>
+        <summary>Is it finished?</summary>
+        <p>Car Wash is in active development — the membership book, plans and backups work today; expect the edges to keep moving.</p>
+      </details>
+    </section>
+
+    <section aria-labelledby="cta-title">
+      <div class="cta-box">
+        <h2 id="cta-title">Open the live demo — the membership book in one file.</h2>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./">Open the live demo</a>
+          <a class="btn btn-ghost" href="https://github.com/Changeling-Labs/car-wash" rel="noopener noreferrer">Read the source</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://changelinglabs.com/">More free, local-first apps from Changeling Labs</a></p>
+    <p><a href="../privacy.html">Privacy Policy</a> · <a href="./">Open the demo</a></p>
+  </footer>
+</div>
+
+<script>
+  // Cookieless, aggregate analytics on the production domain only.
+  (function () {
+    var host = location.hostname;
+    if (host !== 'changelinglabs.com' && host !== 'www.changelinglabs.com') return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://changelinglabs.goatcounter.com/count');
+    s.setAttribute('data-goatcounter-settings', '{"allow_local":false}');
+    document.head.appendChild(s);
+  })();
+</script>
+</body>
+</html>
